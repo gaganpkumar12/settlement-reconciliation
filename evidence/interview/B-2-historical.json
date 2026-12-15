@@ -1,0 +1,153 @@
+{
+  "as_of": "2026-12-12T06:44:29.517616Z",
+  "state": "PARTIAL",
+  "reason": "SHORT_RECEIPT",
+  "version": 1,
+  "currency": "USD",
+  "evidence": [
+    {
+      "bucket": "local",
+      "authority": "PAYMENT",
+      "object_key": "demo/raw/e8a7e17b23edd7d0d875d68c770e458c03aaa8741c8cb5d079bb5452c108106d",
+      "row_number": 1,
+      "row_sha256": "9f15be24533a0d213233af22150ca366e592722e4eaf7e5eb93ffd4a80a2e9cd",
+      "byte_length": 337,
+      "evidence_id": 1,
+      "object_sha256": "e8a7e17b23edd7d0d875d68c770e458c03aaa8741c8cb5d079bb5452c108106d",
+      "object_version": "e8a7e17b23edd7d0d875d68c770e458c03aaa8741c8cb5d079bb5452c108106d"
+    },
+    {
+      "bucket": "local",
+      "authority": "PAYMENT",
+      "object_key": "demo/raw/e8a7e17b23edd7d0d875d68c770e458c03aaa8741c8cb5d079bb5452c108106d",
+      "row_number": 2,
+      "row_sha256": "b27e72812d546a9bcb62cf22f612a68814d4603a29bba6bc2b9a2cc00bed61f0",
+      "byte_length": 337,
+      "evidence_id": 2,
+      "object_sha256": "e8a7e17b23edd7d0d875d68c770e458c03aaa8741c8cb5d079bb5452c108106d",
+      "object_version": "e8a7e17b23edd7d0d875d68c770e458c03aaa8741c8cb5d079bb5452c108106d"
+    },
+    {
+      "bucket": "local",
+      "authority": "PROCESSOR",
+      "object_key": "demo/raw/3419746982b320f48b1bb0c722ad9f4f37ef9bdc399ac74b8175e4b1b3453b68",
+      "row_number": 1,
+      "row_sha256": "edb1aadb5240b930a4b747039cc3bde77c56f5d78d598bd44d3d6369485ebb00",
+      "byte_length": 581,
+      "evidence_id": 3,
+      "object_sha256": "3419746982b320f48b1bb0c722ad9f4f37ef9bdc399ac74b8175e4b1b3453b68",
+      "object_version": "3419746982b320f48b1bb0c722ad9f4f37ef9bdc399ac74b8175e4b1b3453b68"
+    },
+    {
+      "bucket": "local",
+      "authority": "PROCESSOR",
+      "object_key": "demo/raw/3419746982b320f48b1bb0c722ad9f4f37ef9bdc399ac74b8175e4b1b3453b68",
+      "row_number": 2,
+      "row_sha256": "9a254b95a6ded0da1972177dfb5ff86e9d8b056292a26bfc9084c330e7f26f27",
+      "byte_length": 581,
+      "evidence_id": 4,
+      "object_sha256": "3419746982b320f48b1bb0c722ad9f4f37ef9bdc399ac74b8175e4b1b3453b68",
+      "object_version": "3419746982b320f48b1bb0c722ad9f4f37ef9bdc399ac74b8175e4b1b3453b68"
+    },
+    {
+      "bucket": "local",
+      "authority": "PROCESSOR",
+      "object_key": "demo/raw/3419746982b320f48b1bb0c722ad9f4f37ef9bdc399ac74b8175e4b1b3453b68",
+      "row_number": 3,
+      "row_sha256": "2dba1ffdc748e31e79a261297c69ebc397b38fdd3ab87ea43d16ae70e2a2208f",
+      "byte_length": 581,
+      "evidence_id": 5,
+      "object_sha256": "3419746982b320f48b1bb0c722ad9f4f37ef9bdc399ac74b8175e4b1b3453b68",
+      "object_version": "3419746982b320f48b1bb0c722ad9f4f37ef9bdc399ac74b8175e4b1b3453b68"
+    },
+    {
+      "bucket": "local",
+      "authority": "BANK",
+      "object_key": "demo/raw/9fe410cac1e93cee92935ee04e2627d83a7f62b81778fd929f3ae1cc295d9722",
+      "row_number": 2,
+      "row_sha256": "f5c89de8e59d7c3ee02d9d38db7385c77c72f2c10062e046978e8270ca94c738",
+      "byte_length": 340,
+      "evidence_id": 7,
+      "object_sha256": "9fe410cac1e93cee92935ee04e2627d83a7f62b81778fd929f3ae1cc295d9722",
+      "object_version": "9fe410cac1e93cee92935ee04e2627d83a7f62b81778fd929f3ae1cc295d9722"
+    }
+  ],
+  "payout_id": "PO-001",
+  "components": [
+    {
+      "kind": "CAPTURE",
+      "cents": 10000,
+      "state": "ADMITTED",
+      "namespace": "sim-payment",
+      "source_id": "P-001",
+      "evidence_id": 1
+    },
+    {
+      "kind": "REFUND",
+      "cents": 2000,
+      "state": "ADMITTED",
+      "namespace": "sim-payment",
+      "source_id": "R-001",
+      "evidence_id": 2
+    },
+    {
+      "kind": "FEE",
+      "cents": 300,
+      "state": "ADMITTED",
+      "namespace": "sim-processor",
+      "source_id": "F-001",
+      "evidence_id": 3
+    },
+    {
+      "kind": "PAYOUT",
+      "cents": 5000,
+      "state": "ADMITTED",
+      "namespace": "sim-processor",
+      "source_id": "PL-1",
+      "evidence_id": 4
+    },
+    {
+      "kind": "PAYOUT",
+      "cents": 2700,
+      "state": "ADMITTED",
+      "namespace": "sim-processor",
+      "source_id": "PL-2",
+      "evidence_id": 5
+    }
+  ],
+  "deposit_id": "B-2",
+  "allocations": [
+    {
+      "id": "L-2",
+      "expected": 2700,
+      "allocated": 2600,
+      "payout_id": "PO-001",
+      "journal_id": 8,
+      "receipt_id": 5,
+      "allocation_id": "allocation:B-2:L-2",
+      "bank_allocated": 2600
+    }
+  ],
+  "payout_legs": [
+    {
+      "id": "L-1",
+      "expected_cents": 5000,
+      "residual_cents": 0,
+      "allocated_cents": 5000
+    },
+    {
+      "id": "L-2",
+      "expected_cents": 2700,
+      "residual_cents": 100,
+      "allocated_cents": 2600
+    }
+  ],
+  "review_reason": "SHORT_RECEIPT",
+  "observed_cents": 2600,
+  "allocated_cents": 2600,
+  "unallocated_cents": 0,
+  "expected_leg_cents": 2700,
+  "leg_variance_cents": -100,
+  "total_payout_expected_cents": 7700,
+  "total_payout_allocated_cents": 7600
+}

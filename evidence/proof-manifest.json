@@ -1,0 +1,16 @@
+{
+  "source_git_sha": "aecb36ad605e27ab711e3f4d1ce374ea9b01309d",
+  "proof": "verified local portfolio",
+  "artifacts": {
+    "seed-4217/manifest.json": "097f460bc0ea2b500ce1f79e970ade6af27762a4d68128cfe046121c223c005e",
+    "verified.json": "b247e78b6baed2d6da48a78fe93c95046efa81cdef51f9bf9a8a905172a8fdca",
+    "fault-proof.jsonl": "e91741f73f0adbd1c3a5b830e03a31bd8a859e56e4156878f6f44e30678d45c2",
+    "projection-proof.jsonl": "2230e0f1aa89cbabdc16bd4d6d39a53bcce1203530e45a13dcb9f13746ec209c"
+  },
+  "posting_key_sha256": "91abf615bf32ada1e53ebe76b1dbefae3c25333689f61ad25aa9c4bc98a2ff77",
+  "projection_sha256": "78225ca42640054efe87f2691e446031e344fe62bec4c6e74ff02e0a0de407fa",
+  "recovery_seconds": 43.261330625,
+  "offered": 100000,
+  "unique": 85000,
+  "cloud_capacity": "unqualified"
+}

@@ -1,0 +1,3 @@
+{"kind":"FEE","source_id":"F-001","payout_id":"PO-001","amount_cents":300,"currency":"USD","merchant":"merchant-A","occurred_at":"2026-01-02T12:00:00Z"}
+{"kind":"PAYOUT","source_id":"PL-1","payout_id":"PO-001","leg_id":"L-1","payout_cents":7700,"amount_cents":5000,"currency":"USD","merchant":"merchant-A","destination":"bank-A","occurred_at":"2026-01-02T13:00:00Z"}
+{"kind":"PAYOUT","source_id":"PL-2","payout_id":"PO-001","leg_id":"L-2","payout_cents":7700,"amount_cents":2700,"currency":"USD","merchant":"merchant-A","destination":"bank-A","occurred_at":"2026-01-02T13:00:00Z"}

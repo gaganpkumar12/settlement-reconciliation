@@ -1,0 +1,10 @@
+{
+  "restored": true,
+  "old_owner_fenced": true,
+  "checksum": "339096a05777348bbdcc6beba9e87baa97dac5afd8826515398c4d87e9a1ea91",
+  "rpo_lost_effects": 0,
+  "post_watermark_receipts": 1,
+  "rto_seconds": 82.98064613342285,
+  "fault_at": "2026-12-11 17:15:29.138111+05:30",
+  "verified_input_ranges": 4
+}

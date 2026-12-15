@@ -1,0 +1,82 @@
+{
+  "journals" : {
+    "capture:sim-payment:P-001:recognized" : {
+      "PROCESSOR_RECEIVABLE" : 10000,
+      "MERCHANT_PAYABLE" : -10000
+    },
+    "refund:sim-payment:R-001:recognized" : {
+      "PROCESSOR_RECEIVABLE" : -2000,
+      "MERCHANT_PAYABLE" : 2000
+    },
+    "fee:sim-processor:F-001:recognized" : {
+      "PROCESSOR_RECEIVABLE" : -300,
+      "MERCHANT_PAYABLE" : 300
+    },
+    "payout:PO-001:transit" : {
+      "PAYOUT_IN_TRANSIT" : 7700,
+      "PROCESSOR_RECEIVABLE" : -7700
+    },
+    "bank:sim-bank:B-1:recognized" : {
+      "BANK_CASH" : 5000,
+      "UNAPPLIED_BANK_RECEIPT" : -5000
+    },
+    "allocation:B-1:L-1" : {
+      "PAYOUT_IN_TRANSIT" : -5000,
+      "UNAPPLIED_BANK_RECEIPT" : 5000
+    },
+    "bank:sim-bank:B-2:recognized" : {
+      "BANK_CASH" : 2600,
+      "UNAPPLIED_BANK_RECEIPT" : -2600
+    },
+    "allocation:B-2:L-2" : {
+      "PAYOUT_IN_TRANSIT" : -2600,
+      "UNAPPLIED_BANK_RECEIPT" : 2600
+    }
+  },
+  "balances" : {
+    "PROCESSOR_RECEIVABLE" : 0,
+    "MERCHANT_PAYABLE" : -7700,
+    "PAYOUT_IN_TRANSIT" : 100,
+    "BANK_CASH" : 7600,
+    "UNAPPLIED_BANK_RECEIPT" : 0
+  },
+  "leg_residual_cents" : {
+    "L-1" : 0,
+    "L-2" : 100
+  },
+  "B-1" : {
+    "observed_cents" : 5000,
+    "allocated_cents" : 5000,
+    "unallocated_cents" : 0,
+    "expected_leg_cents" : 5000,
+    "leg_variance_cents" : 0,
+    "total_payout_expected_cents" : 7700,
+    "total_payout_allocated_cents" : 7600,
+    "reason" : "SETTLED",
+    "state" : "MATCHED",
+    "evidence" : {
+      "PAYMENT" : [ "payment.jsonl#1@sha256:9f15be24533a0d213233af22150ca366e592722e4eaf7e5eb93ffd4a80a2e9cd", "payment.jsonl#2@sha256:b27e72812d546a9bcb62cf22f612a68814d4603a29bba6bc2b9a2cc00bed61f0" ],
+      "PROCESSOR" : [ "processor.jsonl#1@sha256:edb1aadb5240b930a4b747039cc3bde77c56f5d78d598bd44d3d6369485ebb00", "processor.jsonl#2@sha256:9a254b95a6ded0da1972177dfb5ff86e9d8b056292a26bfc9084c330e7f26f27", "processor.jsonl#3@sha256:2dba1ffdc748e31e79a261297c69ebc397b38fdd3ab87ea43d16ae70e2a2208f" ],
+      "BANK" : [ "bank.jsonl#1@sha256:09e8f2b2b90a9f5cf2339199f7a9e79ffb83ef162db8bb7e3b82c246bc79d622", "bank.jsonl#2@sha256:f5c89de8e59d7c3ee02d9d38db7385c77c72f2c10062e046978e8270ca94c738" ]
+    },
+    "as_of" : "2026-12-11T11:50:44.504740Z"
+  },
+  "B-2" : {
+    "observed_cents" : 2600,
+    "allocated_cents" : 2600,
+    "unallocated_cents" : 0,
+    "expected_leg_cents" : 2700,
+    "leg_variance_cents" : -100,
+    "total_payout_expected_cents" : 7700,
+    "total_payout_allocated_cents" : 7600,
+    "reason" : "SHORT_RECEIPT",
+    "state" : "PARTIAL",
+    "evidence" : {
+      "PAYMENT" : [ "payment.jsonl#1@sha256:9f15be24533a0d213233af22150ca366e592722e4eaf7e5eb93ffd4a80a2e9cd", "payment.jsonl#2@sha256:b27e72812d546a9bcb62cf22f612a68814d4603a29bba6bc2b9a2cc00bed61f0" ],
+      "PROCESSOR" : [ "processor.jsonl#1@sha256:edb1aadb5240b930a4b747039cc3bde77c56f5d78d598bd44d3d6369485ebb00", "processor.jsonl#2@sha256:9a254b95a6ded0da1972177dfb5ff86e9d8b056292a26bfc9084c330e7f26f27", "processor.jsonl#3@sha256:2dba1ffdc748e31e79a261297c69ebc397b38fdd3ab87ea43d16ae70e2a2208f" ],
+      "BANK" : [ "bank.jsonl#1@sha256:09e8f2b2b90a9f5cf2339199f7a9e79ffb83ef162db8bb7e3b82c246bc79d622", "bank.jsonl#2@sha256:f5c89de8e59d7c3ee02d9d38db7385c77c72f2c10062e046978e8270ca94c738" ]
+    },
+    "as_of" : "2026-12-11T11:50:44.506662Z"
+  },
+  "review_reasons" : [ "SHORT_RECEIPT" ]
+}

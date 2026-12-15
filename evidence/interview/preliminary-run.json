@@ -1,0 +1,15 @@
+[
+  {
+    "writers": 1,
+    "repeat": 1,
+    "offered": 12020,
+    "unique": 10217,
+    "journals": 7209,
+    "ledger_seconds": 189.188733417,
+    "reporting_ready_seconds": 230.604926125,
+    "verified_rows_per_second": 44.30521139197976,
+    "posting_key_sha256": "bac0b025244fba0a917c9ce9d78968b316373d8a8b2a223b62c57d5882827b68",
+    "all_projections_current": true,
+    "kafka_events": 10083
+  }
+]

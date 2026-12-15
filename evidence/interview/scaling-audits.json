@@ -1,0 +1,576 @@
+{
+  "uniform": [
+    {
+      "trial": "trial-1-1",
+      "independent_sql": {
+        "duplicate_deliveries": 753,
+        "duplicate_economic_effects": 0,
+        "imbalanced_journals": 0,
+        "journal_count": 3010,
+        "offered": 5020,
+        "open_reviews": {
+          "OVER_RECEIPT": 1,
+          "SHORT_RECEIPT": 2
+        },
+        "pending": 0,
+        "posting_key_sha256": "eeaf12d79dd6f9f81fb8b1b566ff03ccdb77109526ef9b0c8e83185959b9f6d4",
+        "signed_balances": {
+          "BANK_CASH": 16593958,
+          "MERCHANT_PAYABLE": -16594083,
+          "PAYOUT_IN_TRANSIT": 175,
+          "PROCESSOR_RECEIVABLE": 0,
+          "UNAPPLIED_BANK_RECEIPT": -50
+        },
+        "unique": 4267,
+        "verified": true
+      },
+      "reporting_cuts": [
+        {
+          "namespace": "main",
+          "projection_sha256": "4629a24bb6606891a4673bea5a419fdb327e4eeb5ce21c384a47ed3c54554981",
+          "mismatches": 0,
+          "seconds": 3.271363333,
+          "cut_events": 3937
+        }
+      ]
+    },
+    {
+      "trial": "trial-1-2",
+      "independent_sql": {
+        "duplicate_deliveries": 753,
+        "duplicate_economic_effects": 0,
+        "imbalanced_journals": 0,
+        "journal_count": 3010,
+        "offered": 5020,
+        "open_reviews": {
+          "OVER_RECEIPT": 1,
+          "SHORT_RECEIPT": 2
+        },
+        "pending": 0,
+        "posting_key_sha256": "eeaf12d79dd6f9f81fb8b1b566ff03ccdb77109526ef9b0c8e83185959b9f6d4",
+        "signed_balances": {
+          "BANK_CASH": 16593958,
+          "MERCHANT_PAYABLE": -16594083,
+          "PAYOUT_IN_TRANSIT": 175,
+          "PROCESSOR_RECEIVABLE": 0,
+          "UNAPPLIED_BANK_RECEIPT": -50
+        },
+        "unique": 4267,
+        "verified": true
+      },
+      "reporting_cuts": [
+        {
+          "cut_events": 1869,
+          "seconds": 2.975478667,
+          "mismatches": 0,
+          "projection_sha256": "2058391ebd5ec47c9ba107d7dc88aa2690091d65bf80ec336ab8be7c2466567f",
+          "namespace": "main"
+        },
+        {
+          "seconds": 2.942640291,
+          "cut_events": 1826,
+          "namespace": "main",
+          "projection_sha256": "4ff64927ce8aa6d2155f86e291e8b010c00ada4684e137a6f029eddf00555a8a",
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "trial": "trial-1-4",
+      "independent_sql": {
+        "duplicate_deliveries": 753,
+        "duplicate_economic_effects": 0,
+        "imbalanced_journals": 0,
+        "journal_count": 3010,
+        "offered": 5020,
+        "open_reviews": {
+          "OVER_RECEIPT": 1,
+          "SHORT_RECEIPT": 2
+        },
+        "pending": 0,
+        "posting_key_sha256": "eeaf12d79dd6f9f81fb8b1b566ff03ccdb77109526ef9b0c8e83185959b9f6d4",
+        "signed_balances": {
+          "BANK_CASH": 16593958,
+          "MERCHANT_PAYABLE": -16594083,
+          "PAYOUT_IN_TRANSIT": 175,
+          "PROCESSOR_RECEIVABLE": 0,
+          "UNAPPLIED_BANK_RECEIPT": -50
+        },
+        "unique": 4267,
+        "verified": true
+      },
+      "reporting_cuts": [
+        {
+          "cut_events": 904,
+          "seconds": 4.2475035,
+          "mismatches": 0,
+          "projection_sha256": "af2777fae00b32ac1022df43b3093aa6949b38db214f59e94f8d1eaa5ae800e0",
+          "namespace": "main"
+        },
+        {
+          "namespace": "main",
+          "projection_sha256": "77d20842fd0d0ca98bc7a7398905e0e03d71a9243451bc8d3a047b4b4487811d",
+          "mismatches": 0,
+          "seconds": 4.004365792,
+          "cut_events": 888
+        },
+        {
+          "mismatches": 0,
+          "projection_sha256": "863bea7808febe2ff937edd9cd9e8fccec8e88dc5263d13cefb0a258b02b335a",
+          "namespace": "main",
+          "cut_events": 899,
+          "seconds": 4.397568375
+        },
+        {
+          "namespace": "main",
+          "cut_events": 893,
+          "seconds": 4.291245459,
+          "mismatches": 0,
+          "projection_sha256": "64e28d34d6be2db597dbb3474ca5a852dfbe7a0cd448bd74530e1c1ea66398d8"
+        }
+      ]
+    },
+    {
+      "trial": "trial-2-1",
+      "independent_sql": {
+        "duplicate_deliveries": 753,
+        "duplicate_economic_effects": 0,
+        "imbalanced_journals": 0,
+        "journal_count": 3010,
+        "offered": 5020,
+        "open_reviews": {
+          "OVER_RECEIPT": 1,
+          "SHORT_RECEIPT": 2
+        },
+        "pending": 0,
+        "posting_key_sha256": "eeaf12d79dd6f9f81fb8b1b566ff03ccdb77109526ef9b0c8e83185959b9f6d4",
+        "signed_balances": {
+          "BANK_CASH": 16593958,
+          "MERCHANT_PAYABLE": -16594083,
+          "PAYOUT_IN_TRANSIT": 175,
+          "PROCESSOR_RECEIVABLE": 0,
+          "UNAPPLIED_BANK_RECEIPT": -50
+        },
+        "unique": 4267,
+        "verified": true
+      },
+      "reporting_cuts": [
+        {
+          "namespace": "main",
+          "projection_sha256": "25bf46ee1cb2cc9e1e77236f3fc076d0f5c68c4c55a18794511f74395d3ce813",
+          "mismatches": 0,
+          "seconds": 1.907882208,
+          "cut_events": 3937
+        }
+      ]
+    },
+    {
+      "trial": "trial-2-2",
+      "independent_sql": {
+        "duplicate_deliveries": 753,
+        "duplicate_economic_effects": 0,
+        "imbalanced_journals": 0,
+        "journal_count": 3010,
+        "offered": 5020,
+        "open_reviews": {
+          "OVER_RECEIPT": 1,
+          "SHORT_RECEIPT": 2
+        },
+        "pending": 0,
+        "posting_key_sha256": "eeaf12d79dd6f9f81fb8b1b566ff03ccdb77109526ef9b0c8e83185959b9f6d4",
+        "signed_balances": {
+          "BANK_CASH": 16593958,
+          "MERCHANT_PAYABLE": -16594083,
+          "PAYOUT_IN_TRANSIT": 175,
+          "PROCESSOR_RECEIVABLE": 0,
+          "UNAPPLIED_BANK_RECEIPT": -50
+        },
+        "unique": 4267,
+        "verified": true
+      },
+      "reporting_cuts": [
+        {
+          "namespace": "main",
+          "projection_sha256": "d1ef4c8dd31e4788e7043d93f418345783d909913d668fe625a27564d7a64cb1",
+          "mismatches": 0,
+          "seconds": 2.694563292,
+          "cut_events": 1869
+        },
+        {
+          "namespace": "main",
+          "cut_events": 1826,
+          "seconds": 2.672172875,
+          "mismatches": 0,
+          "projection_sha256": "f91ff910a3bc4ce41685e3115eea91492388094cf9d1855b4737992fa9daafd1"
+        }
+      ]
+    },
+    {
+      "trial": "trial-2-4",
+      "independent_sql": {
+        "duplicate_deliveries": 753,
+        "duplicate_economic_effects": 0,
+        "imbalanced_journals": 0,
+        "journal_count": 3010,
+        "offered": 5020,
+        "open_reviews": {
+          "OVER_RECEIPT": 1,
+          "SHORT_RECEIPT": 2
+        },
+        "pending": 0,
+        "posting_key_sha256": "eeaf12d79dd6f9f81fb8b1b566ff03ccdb77109526ef9b0c8e83185959b9f6d4",
+        "signed_balances": {
+          "BANK_CASH": 16593958,
+          "MERCHANT_PAYABLE": -16594083,
+          "PAYOUT_IN_TRANSIT": 175,
+          "PROCESSOR_RECEIVABLE": 0,
+          "UNAPPLIED_BANK_RECEIPT": -50
+        },
+        "unique": 4267,
+        "verified": true
+      },
+      "reporting_cuts": [
+        {
+          "cut_events": 904,
+          "namespace": "main",
+          "projection_sha256": "521ece87726ab813e3f39b81d513aebb7c4646ce13b2a6226a44a472cb38c963",
+          "mismatches": 0,
+          "seconds": 4.09772525
+        },
+        {
+          "seconds": 3.970210416,
+          "cut_events": 888,
+          "namespace": "main",
+          "projection_sha256": "969ad218a429ac025d671b786f7e5dc50e6b107fffc2bcaac38f908feece47ce",
+          "mismatches": 0
+        },
+        {
+          "cut_events": 899,
+          "seconds": 3.880115625,
+          "mismatches": 0,
+          "projection_sha256": "55899640558d51f15fad3bd4eb04c796ad2aeb463c6b711f3aeae43e2fab00d4",
+          "namespace": "main"
+        },
+        {
+          "namespace": "main",
+          "projection_sha256": "5275f787f86cd0fb44c32632e252e43bc60bdd1280c73d4b65b76e69516cdac9",
+          "mismatches": 0,
+          "seconds": 3.870193291,
+          "cut_events": 893
+        }
+      ]
+    },
+    {
+      "trial": "trial-3-1",
+      "independent_sql": {
+        "duplicate_deliveries": 753,
+        "duplicate_economic_effects": 0,
+        "imbalanced_journals": 0,
+        "journal_count": 3010,
+        "offered": 5020,
+        "open_reviews": {
+          "OVER_RECEIPT": 1,
+          "SHORT_RECEIPT": 2
+        },
+        "pending": 0,
+        "posting_key_sha256": "eeaf12d79dd6f9f81fb8b1b566ff03ccdb77109526ef9b0c8e83185959b9f6d4",
+        "signed_balances": {
+          "BANK_CASH": 16593958,
+          "MERCHANT_PAYABLE": -16594083,
+          "PAYOUT_IN_TRANSIT": 175,
+          "PROCESSOR_RECEIVABLE": 0,
+          "UNAPPLIED_BANK_RECEIPT": -50
+        },
+        "unique": 4267,
+        "verified": true
+      },
+      "reporting_cuts": [
+        {
+          "seconds": 3.666007792,
+          "mismatches": 0,
+          "projection_sha256": "8ecaaf9073d2ceeb5319aabfc9e1c2480a207e01656ad0d8d5138f92456c6a65",
+          "namespace": "main",
+          "cut_events": 3937
+        }
+      ]
+    },
+    {
+      "trial": "trial-3-2",
+      "independent_sql": {
+        "duplicate_deliveries": 753,
+        "duplicate_economic_effects": 0,
+        "imbalanced_journals": 0,
+        "journal_count": 3010,
+        "offered": 5020,
+        "open_reviews": {
+          "OVER_RECEIPT": 1,
+          "SHORT_RECEIPT": 2
+        },
+        "pending": 0,
+        "posting_key_sha256": "eeaf12d79dd6f9f81fb8b1b566ff03ccdb77109526ef9b0c8e83185959b9f6d4",
+        "signed_balances": {
+          "BANK_CASH": 16593958,
+          "MERCHANT_PAYABLE": -16594083,
+          "PAYOUT_IN_TRANSIT": 175,
+          "PROCESSOR_RECEIVABLE": 0,
+          "UNAPPLIED_BANK_RECEIPT": -50
+        },
+        "unique": 4267,
+        "verified": true
+      },
+      "reporting_cuts": [
+        {
+          "mismatches": 0,
+          "seconds": 2.609024084,
+          "cut_events": 1869,
+          "namespace": "main",
+          "projection_sha256": "5e439cc2bc553d8f1e26065c1b41f59b1977ec300d54547a96fd7046ee6ef6d8"
+        },
+        {
+          "seconds": 2.648546834,
+          "cut_events": 1826,
+          "namespace": "main",
+          "projection_sha256": "0a7d77974e22ad3fcb307685c289f226548d567e5167b6359aab77e0672f2943",
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "trial": "trial-3-4",
+      "independent_sql": {
+        "duplicate_deliveries": 753,
+        "duplicate_economic_effects": 0,
+        "imbalanced_journals": 0,
+        "journal_count": 3010,
+        "offered": 5020,
+        "open_reviews": {
+          "OVER_RECEIPT": 1,
+          "SHORT_RECEIPT": 2
+        },
+        "pending": 0,
+        "posting_key_sha256": "eeaf12d79dd6f9f81fb8b1b566ff03ccdb77109526ef9b0c8e83185959b9f6d4",
+        "signed_balances": {
+          "BANK_CASH": 16593958,
+          "MERCHANT_PAYABLE": -16594083,
+          "PAYOUT_IN_TRANSIT": 175,
+          "PROCESSOR_RECEIVABLE": 0,
+          "UNAPPLIED_BANK_RECEIPT": -50
+        },
+        "unique": 4267,
+        "verified": true
+      },
+      "reporting_cuts": [
+        {
+          "namespace": "main",
+          "projection_sha256": "a651483d7fef61b279ed4a1c51ce34611805392f47a557eff0e5c4123d19b733",
+          "mismatches": 0,
+          "seconds": 3.602666917,
+          "cut_events": 904
+        },
+        {
+          "cut_events": 888,
+          "seconds": 3.731985584,
+          "mismatches": 0,
+          "projection_sha256": "a0c95ae5ce20643813cb58930134549efcb93357f61c22ac020b089cbba741b5",
+          "namespace": "main"
+        },
+        {
+          "namespace": "main",
+          "projection_sha256": "aee7b7f49020dc0cde518557260131ba9fd96a71ae44c7bfbc344fa7d4bb17a4",
+          "mismatches": 0,
+          "seconds": 3.517309542,
+          "cut_events": 899
+        },
+        {
+          "mismatches": 0,
+          "seconds": 3.509364459,
+          "cut_events": 893,
+          "namespace": "main",
+          "projection_sha256": "27dbb59f5bd045af053d8674ff49848a25dab4e05a003c655d7deadd92bdd467"
+        }
+      ]
+    }
+  ],
+  "skewed": [
+    {
+      "trial": "trial-1-1",
+      "independent_sql": {
+        "duplicate_deliveries": 753,
+        "duplicate_economic_effects": 0,
+        "imbalanced_journals": 0,
+        "journal_count": 3010,
+        "offered": 5020,
+        "open_reviews": {
+          "OVER_RECEIPT": 1,
+          "SHORT_RECEIPT": 2
+        },
+        "pending": 0,
+        "posting_key_sha256": "eeaf12d79dd6f9f81fb8b1b566ff03ccdb77109526ef9b0c8e83185959b9f6d4",
+        "signed_balances": {
+          "BANK_CASH": 16593958,
+          "MERCHANT_PAYABLE": -16594083,
+          "PAYOUT_IN_TRANSIT": 175,
+          "PROCESSOR_RECEIVABLE": 0,
+          "UNAPPLIED_BANK_RECEIPT": -50
+        },
+        "unique": 4267,
+        "verified": true
+      },
+      "reporting_cuts": [
+        {
+          "namespace": "main",
+          "cut_events": 3937,
+          "seconds": 2.46078375,
+          "mismatches": 0,
+          "projection_sha256": "0873c0ad49c7abcd99dc047813f19c8016415a71be7441c2a9cb705e034b10ce"
+        }
+      ]
+    },
+    {
+      "trial": "trial-1-4",
+      "independent_sql": {
+        "duplicate_deliveries": 753,
+        "duplicate_economic_effects": 0,
+        "imbalanced_journals": 0,
+        "journal_count": 3010,
+        "offered": 5020,
+        "open_reviews": {
+          "OVER_RECEIPT": 1,
+          "SHORT_RECEIPT": 2
+        },
+        "pending": 0,
+        "posting_key_sha256": "eeaf12d79dd6f9f81fb8b1b566ff03ccdb77109526ef9b0c8e83185959b9f6d4",
+        "signed_balances": {
+          "BANK_CASH": 16593958,
+          "MERCHANT_PAYABLE": -16594083,
+          "PAYOUT_IN_TRANSIT": 175,
+          "PROCESSOR_RECEIVABLE": 0,
+          "UNAPPLIED_BANK_RECEIPT": -50
+        },
+        "unique": 4267,
+        "verified": true
+      },
+      "reporting_cuts": [
+        {
+          "mismatches": 0,
+          "seconds": 3.3149855,
+          "cut_events": 174,
+          "namespace": "main",
+          "projection_sha256": "255fb6da39d28ebd5f6df839233ada55635a3da42bb40bdae8dd5e4b5a6f0069"
+        },
+        {
+          "seconds": 4.514075708,
+          "cut_events": 3309,
+          "namespace": "main",
+          "projection_sha256": "ce6fbbab1125c76c91776b5dfd7f875f874fafec4b9f17f65cc139f823065344",
+          "mismatches": 0
+        },
+        {
+          "namespace": "main",
+          "cut_events": 174,
+          "seconds": 3.351637125,
+          "mismatches": 0,
+          "projection_sha256": "37aa131b4998940cd305233ba4e73092677ebef954a022cf37f65a44ac1acb7e"
+        },
+        {
+          "namespace": "main",
+          "cut_events": 174,
+          "seconds": 3.399615333,
+          "mismatches": 0,
+          "projection_sha256": "7b02e21282667c65d5fc313b05f6267d0d88c3394ecab8a2b25e9ec1e34bdcfa"
+        }
+      ]
+    }
+  ],
+  "larger": [
+    {
+      "trial": "trial-1-1",
+      "independent_sql": {
+        "duplicate_deliveries": 3003,
+        "duplicate_economic_effects": 0,
+        "imbalanced_journals": 0,
+        "journal_count": 12008,
+        "offered": 20020,
+        "open_reviews": {
+          "OVER_RECEIPT": 5,
+          "SHORT_RECEIPT": 8
+        },
+        "pending": 2,
+        "posting_key_sha256": "ae47e8aab036e874197a4158bd116ebdf9ae3558b2f40edd96a9185977324134",
+        "signed_balances": {
+          "BANK_CASH": 66061003,
+          "MERCHANT_PAYABLE": -66061378,
+          "PAYOUT_IN_TRANSIT": 130952,
+          "PROCESSOR_RECEIVABLE": 0,
+          "UNAPPLIED_BANK_RECEIPT": -130577
+        },
+        "unique": 17017,
+        "verified": true
+      },
+      "reporting_cuts": [
+        {
+          "cut_events": 17061,
+          "seconds": 5.506650709,
+          "mismatches": 0,
+          "projection_sha256": "e2618e8ca53500fa370fabcd7274bc114cfcf6ebea2cbf251fea0fb269d6779e",
+          "namespace": "main"
+        }
+      ]
+    },
+    {
+      "trial": "trial-1-4",
+      "independent_sql": {
+        "duplicate_deliveries": 3003,
+        "duplicate_economic_effects": 0,
+        "imbalanced_journals": 0,
+        "journal_count": 12008,
+        "offered": 20020,
+        "open_reviews": {
+          "OVER_RECEIPT": 5,
+          "SHORT_RECEIPT": 8
+        },
+        "pending": 2,
+        "posting_key_sha256": "ae47e8aab036e874197a4158bd116ebdf9ae3558b2f40edd96a9185977324134",
+        "signed_balances": {
+          "BANK_CASH": 66061003,
+          "MERCHANT_PAYABLE": -66061378,
+          "PAYOUT_IN_TRANSIT": 130952,
+          "PROCESSOR_RECEIVABLE": 0,
+          "UNAPPLIED_BANK_RECEIPT": -130577
+        },
+        "unique": 17017,
+        "verified": true
+      },
+      "reporting_cuts": [
+        {
+          "mismatches": 0,
+          "seconds": 5.879185458,
+          "cut_events": 3896,
+          "namespace": "main",
+          "projection_sha256": "180e05ae5bfa15c0f8efcc0f54db038325f4f34fb1a6d9ebaf5fd3c669233c73"
+        },
+        {
+          "seconds": 5.770591834,
+          "mismatches": 0,
+          "projection_sha256": "7ca8e8ea35cba876ceb64f34e67ca47895be5e5b664cf4c50de8eebe4438efa2",
+          "namespace": "main",
+          "cut_events": 3976
+        },
+        {
+          "projection_sha256": "167b204048348430961e897f8e78d8a2c2a8121f37a3b10573f7a3d0394cd61d",
+          "mismatches": 0,
+          "seconds": 6.071232125,
+          "cut_events": 3911,
+          "namespace": "main"
+        },
+        {
+          "projection_sha256": "120a357d9cf4bc21e21978b652b4aa154d3d775e512881616f42258d77104752",
+          "mismatches": 0,
+          "seconds": 6.196663875,
+          "cut_events": 3936,
+          "namespace": "main"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "duplicate_deliveries": 15000,
+  "duplicate_economic_effects": 0,
+  "imbalanced_journals": 0,
+  "journal_count": 59988,
+  "offered": 100000,
+  "open_reviews": {
+    "OVER_RECEIPT": 26,
+    "SHORT_RECEIPT": 37
+  },
+  "pending": 10,
+  "posting_key_sha256": "91abf615bf32ada1e53ebe76b1dbefae3c25333689f61ad25aa9c4bc98a2ff77",
+  "signed_balances": {
+    "BANK_CASH": 329822033,
+    "MERCHANT_PAYABLE": -329823533,
+    "PAYOUT_IN_TRANSIT": 689333,
+    "PROCESSOR_RECEIVABLE": 0,
+    "UNAPPLIED_BANK_RECEIPT": -687833
+  },
+  "unique": 85000,
+  "verified": true
+}

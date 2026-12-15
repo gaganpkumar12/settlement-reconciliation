@@ -1,0 +1,10 @@
+/target/
+/.local/
+/results/
+.env
+*.tfstate*
+.terraform/
+*.tfplan
+__pycache__/
+*.pyc
+infra/*.tfvars

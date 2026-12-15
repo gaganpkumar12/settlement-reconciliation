@@ -1,0 +1,2 @@
+{"kind":"BANK","source_id":"B-1","leg_id":"L-1","amount_cents":5000,"currency":"USD","merchant":"merchant-A","destination":"bank-A","occurred_at":"2026-01-03T09:00:00Z"}
+{"kind":"BANK","source_id":"B-2","leg_id":"L-2","amount_cents":2600,"currency":"USD","merchant":"merchant-A","destination":"bank-A","occurred_at":"2026-01-03T09:00:00Z"}

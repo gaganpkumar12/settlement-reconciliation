@@ -1,0 +1,29 @@
+server:
+  address: ${SETTLEMENT_HTTP_BIND:127.0.0.1}
+  port: ${SETTLEMENT_HTTP_PORT:8080}
+  error:
+    include-message: never
+spring:
+  profiles:
+    default: api,import,publisher,report
+  datasource:
+    url: ${SETTLEMENT_DATABASE_URL:jdbc:postgresql://127.0.0.1:5432/settlement}
+    username: ${SETTLEMENT_DATABASE_USER:settlement}
+    password: ${SETTLEMENT_DATABASE_PASSWORD:}
+    hikari:
+      maximum-pool-size: ${SETTLEMENT_DB_POOL:12}
+      connection-timeout: 5000
+  flyway:
+    enabled: false
+  servlet:
+    multipart:
+      max-request-size: 32MB
+      max-file-size: 32MB
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never

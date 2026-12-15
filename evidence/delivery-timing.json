@@ -1,0 +1,17 @@
+[
+  {
+    "lanes": 8,
+    "run": "canonical",
+    "elapsed_seconds": 302.700243834
+  },
+  {
+    "elapsed_seconds": 243.134399875,
+    "run": "shuffled",
+    "lanes": 8
+  },
+  {
+    "lanes": 8,
+    "elapsed_seconds": 12.97793375,
+    "run": "repeat"
+  }
+]

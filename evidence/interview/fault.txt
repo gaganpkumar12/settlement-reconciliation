@@ -1,0 +1,4 @@
+Fixture ready. Press Enter to crash the publisher after Kafka acknowledges the event. Watching for Kafka acknowledgment, then killing the publisher before it marks the outbox row sent.
+Same event adbf5866-7897-4352-ac87-bb803f61f659 on partition 1.
+Offsets 0 → 3 | lease generations 1 → 2
+1 ledger journal | 1 reporting inbox row | 3.9s to current reporting

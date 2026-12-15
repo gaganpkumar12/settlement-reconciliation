@@ -1,0 +1,54 @@
+{
+  "scope": "Fixed-workload local batch makespan. Independent PostgreSQL instances share one host and one Kafka broker.",
+  "workload": "uniform",
+  "host": "Darwin arm64; 8 logical host CPUs",
+  "writer_limits": "64 MiB shared buffers per native writer, shared host CPU and disk",
+  "source_commit": "a16aa5596aebcd084fd22a39f0578b043c1caf5a",
+  "postgres_engine": "native",
+  "postgres_build": "postgres (PostgreSQL) 18.6",
+  "oracle_sha256": "abc80de98b17764681b566415f6ae41fe263dd5f839cd59c9b241f0e9c019f50",
+  "runs": [
+    {
+      "writers": 1,
+      "repeat": 1,
+      "offered": 20020,
+      "unique": 17017,
+      "journals": 12008,
+      "ledger_seconds": 35.181473041000004,
+      "reporting_ready_seconds": 41.915840833000004,
+      "verified_rows_per_second": 405.9801655369073,
+      "posting_key_sha256": "ae47e8aab036e874197a4158bd116ebdf9ae3558b2f40edd96a9185977324134",
+      "all_projections_current": true,
+      "kafka_events": 17061
+    },
+    {
+      "writers": 4,
+      "repeat": 1,
+      "offered": 20020,
+      "unique": 17017,
+      "journals": 12008,
+      "ledger_seconds": 20.395396666999993,
+      "reporting_ready_seconds": 29.014774417000005,
+      "verified_rows_per_second": 586.494306501642,
+      "posting_key_sha256": "ae47e8aab036e874197a4158bd116ebdf9ae3558b2f40edd96a9185977324134",
+      "all_projections_current": true,
+      "kafka_events": 15719
+    }
+  ],
+  "summary": [
+    {
+      "writers": 1,
+      "median_ledger_seconds": 35.181473041000004,
+      "median_reporting_ready_seconds": 41.915840833000004,
+      "median_verified_rows_per_second": 405.9801655369073,
+      "speedup": 1.0
+    },
+    {
+      "writers": 4,
+      "median_ledger_seconds": 20.395396666999993,
+      "median_reporting_ready_seconds": 29.014774417000005,
+      "median_verified_rows_per_second": 586.494306501642,
+      "speedup": 1.4446378328015246
+    }
+  ]
+}

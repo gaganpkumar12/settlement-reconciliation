@@ -1,0 +1,16 @@
+{
+  "verified": true,
+  "authorized_evidence": 200,
+  "finance_evidence": 403,
+  "idempotent_payment": 200,
+  "conflicting_payment": 409,
+  "fractional_payment": 422,
+  "stale_case": 409,
+  "accepted_late_import": 202,
+  "initial_variance_cents": -100,
+  "restated_variance_cents": 0,
+  "observed_cents": 2600,
+  "original_row_sha256": "f5c89de8e59d7c3ee02d9d38db7385c77c72f2c10062e046978e8270ca94c738",
+  "first_version": 1,
+  "restated_version": 2
+}

@@ -1,0 +1,255 @@
+openapi: 3.1.0
+info:
+  title: Settlement reconciliation
+  version: 1.0.0
+security:
+  - bearer: []
+paths:
+  /v1/payment-events:
+    post:
+      operationId: submitPayment
+      description: Writer token. Accepts one UTF-8 JSON line from the simulated payment authority.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Source' }
+      responses:
+        '200':
+          description: Payment receipt or equivalent replay
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Receipt' }
+        '202': { description: Evidence parked because this cell does not own the merchant }
+        '401': { $ref: '#/components/responses/AuthRequired' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { description: Same source ID with a different canonical payload. Case ID included. }
+        '422': { $ref: '#/components/responses/Invalid' }
+  /v1/imports:
+    post:
+      operationId: submitImport
+      description: Writer token. Submit UTF-8 JSON Lines, optionally gzip-compressed, or an exact archived object version.
+      parameters:
+        - { name: Idempotency-Key, in: header, required: true, schema: { type: string, maxLength: 200 } }
+        - name: authority
+          in: query
+          required: true
+          schema: { enum: [PAYMENT, PROCESSOR, BANK] }
+      requestBody:
+        required: true
+        content:
+          application/octet-stream:
+            schema: { type: string, format: binary }
+          application/vnd.settlement.evidence+json:
+            schema: { $ref: '#/components/schemas/ArchivePointer' }
+      responses:
+        '200': { description: Equivalent import manifest already exists }
+        '202': { description: Evidence archived and manifest queued }
+        '401': { $ref: '#/components/responses/AuthRequired' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { description: Idempotency key belongs to another import }
+        '422': { $ref: '#/components/responses/Invalid' }
+  /v1/imports/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    get:
+      operationId: readImport
+      description: >-
+        Writer, finance or reviewer token. Returns the archived evidence pointer, durable cursor,
+        counts and the first 100 rejected rows. BLOCKED means archive verification failed after
+        some rows committed. The manifest retains the cursor, counts and failure reason while
+        other imports proceed.
+      responses:
+        '200': { description: Import manifest }
+        '401': { $ref: '#/components/responses/AuthRequired' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { description: Unknown import }
+  /v1/deposits/{id}/explanation:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      operationId: explainDeposit
+      description: Finance or reviewer token. Omit version to read the projection and its freshness. Request a version to read its immutable snapshot.
+      parameters:
+        - { name: version, in: query, schema: { type: integer, format: int64, minimum: 1 } }
+      responses:
+        '200':
+          description: Versioned deposit explanation
+          headers:
+            ETag: { schema: { type: string } }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Explanation' }
+        '202': { description: The deposit exists and its first projection is pending }
+        '401': { $ref: '#/components/responses/AuthRequired' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { description: Unknown deposit or version }
+        '422': { $ref: '#/components/responses/Invalid' }
+  /v1/review:
+    get:
+      operationId: listReview
+      description: Reviewer token. Lists open cases by durable case ID.
+      parameters:
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100 } }
+        - { name: after, in: query, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: Review case page
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  cases: { type: array, items: { $ref: '#/components/schemas/Review' } }
+                  next_after: { type: string, format: uuid }
+        '401': { $ref: '#/components/responses/AuthRequired' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/review/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    get:
+      operationId: readReview
+      description: Reviewer token.
+      responses:
+        '200':
+          description: Current case and evidence
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Review' }
+        '401': { $ref: '#/components/responses/AuthRequired' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { description: Unknown case }
+  /v1/review/{id}/resolutions:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    post:
+      operationId: resolveReview
+      description: Reviewer token. Submit the current version through If-Match or expected_version.
+      parameters:
+        - { name: If-Match, in: header, schema: { type: string }, description: 'Quoted case version' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [action, reason]
+              properties:
+                action: { enum: [APPROVE_ALLOCATION, APPROVE_CORRECTION, REJECT] }
+                reason: { type: string, minLength: 1, maxLength: 500 }
+                expected_version: { type: integer, format: int64, minimum: 1 }
+                leg_id: { type: string }
+                cents: { type: integer, format: int64, minimum: 1 }
+      responses:
+        '200':
+          description: Updated case
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Review' }
+        '401': { $ref: '#/components/responses/AuthRequired' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { description: Unknown case }
+        '409': { description: Stale case or unavailable financial capacity }
+        '422': { $ref: '#/components/responses/Invalid' }
+  /v1/evidence/{id}:
+    get:
+      operationId: readEvidence
+      description: Reviewer token. Reads the exact archived object version and verifies its object and row checksums.
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer, format: int64, minimum: 1 } }
+      responses:
+        '200':
+          description: Original evidence row bytes
+          content:
+            application/octet-stream:
+              schema: { type: string, format: binary }
+        '401': { $ref: '#/components/responses/AuthRequired' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { description: Unknown evidence }
+        '503': { description: Evidence store is unavailable or checksum failed }
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer }
+  responses:
+    AuthRequired: { description: Missing or invalid bearer token }
+    Forbidden: { description: This token does not have the resource role }
+    Invalid: { description: Invalid request or unsupported business action }
+  schemas:
+    Source:
+      type: object
+      required: [kind, source_id, merchant, currency, amount_cents, occurred_at]
+      properties:
+        kind: { enum: [CAPTURE, REFUND, CONFIRM_CAPTURE, CONFIRM_REFUND, FEE, PAYOUT, BANK] }
+        source_id: { type: string }
+        merchant: { type: string }
+        payment_id: { type: string }
+        payout_id: { type: string }
+        leg_id: { type: string }
+        destination: { type: string }
+        currency: { const: USD }
+        amount_cents: { type: integer, format: int64, minimum: 1, maximum: 9000000000000 }
+        payout_cents: { type: integer, format: int64, minimum: 1, maximum: 9000000000000 }
+        occurred_at: { type: string, format: date-time }
+        corrects_source_id: { type: string }
+        reference_id: { type: string }
+        organization: { const: demo-finance }
+        schema_version: { const: 1 }
+    ArchivePointer:
+      type: object
+      required: [bucket, key, version, sha256, byte_length]
+      properties:
+        bucket: { type: string }
+        key: { type: string }
+        version: { type: string }
+        sha256: { type: string, pattern: '^[a-f0-9]{64}$' }
+        byte_length: { type: integer, format: int64, minimum: 1, maximum: 33554432 }
+    Evidence:
+      type: object
+      required: [evidence_id, row_number, row_sha256, bucket, object_key, object_version, object_sha256]
+      properties:
+        evidence_id: { type: integer, format: int64 }
+        row_number: { type: integer, format: int64 }
+        row_sha256: { type: string }
+        bucket: { type: string }
+        object_key: { type: string }
+        object_version: { type: string }
+        object_sha256: { type: string }
+        byte_length: { type: integer, format: int64 }
+        authority: { type: string }
+    Receipt:
+      type: object
+      required: [disposition, receipt_id, state]
+      properties:
+        disposition: { enum: [ADMITTED, DUPLICATE, CONFLICT, PARKED] }
+        receipt_id: { type: integer, format: int64 }
+        state: { enum: [PENDING, REVIEW, ADMITTED, SUPERSEDED] }
+        case_id: { type: string, format: uuid }
+    Explanation:
+      type: object
+      required: [deposit_id, currency, version, as_of, observed_cents, allocated_cents, unallocated_cents, state, reason, evidence]
+      properties:
+        deposit_id: { type: string }
+        currency: { const: USD }
+        version: { type: integer, format: int64 }
+        as_of: { type: string, format: date-time }
+        observed_cents: { type: integer, format: int64 }
+        allocated_cents: { type: integer, format: int64 }
+        unallocated_cents: { type: integer, format: int64 }
+        expected_leg_cents: { type: integer, format: int64 }
+        leg_variance_cents: { type: integer, format: int64 }
+        total_payout_expected_cents: { type: integer, format: int64 }
+        total_payout_allocated_cents: { type: integer, format: int64 }
+        state: { enum: [PENDING, UNDER_REVIEW, MATCHED, PARTIAL] }
+        reason: { type: string }
+        evidence: { type: array, items: { $ref: '#/components/schemas/Evidence' } }
+        freshness: { type: object, description: Reporting version, timestamp and partition offsets }
+    Review:
+      type: object
+      required: [case_id, state, reason, version, evidence]
+      properties:
+        case_id: { type: string, format: uuid }
+        state: { enum: [OPEN, RESOLVED] }
+        reason: { type: string }
+        version: { type: integer, format: int64 }
+        candidate_legs: { type: array, items: { type: string } }
+        evidence: { type: array, items: { $ref: '#/components/schemas/Evidence' } }

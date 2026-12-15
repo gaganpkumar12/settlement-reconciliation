@@ -1,0 +1,3 @@
+{"broker_frontier": {"portfolio-s-0": 0, "portfolio-s-1": 0, "portfolio-s-2": 0, "portfolio-s-3": 0, "portfolio-s-4": 0, "portfolio-s-5": 1}, "cut_events": 80549, "cut_sha256": "270fc0410e525b95da57b3ffa3193776e0b1c63fcdd6270b044d069b04df5cca"}
+{"cut_events": 80549, "mismatches": 0, "namespace": "main", "projection_sha256": "78225ca42640054efe87f2691e446031e344fe62bec4c6e74ff02e0a0de407fa", "seconds": 39.957097959}
+{"event_id": "39c5be2c-5fc4-48dc-8e24-e4e88fbcc687", "generation": 1, "inbox_count": 1, "independent_proof_seconds": 45.861347167, "journal_count": 1, "offset": 0, "partition": 5, "published_before_kill": false, "recovery_seconds": 43.261330625, "replay_generation": 2, "replay_offset": 13515, "task_pid": 16804, "topic": "portfolio-s", "worker_exit": -9}

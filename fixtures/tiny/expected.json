@@ -1,0 +1,32 @@
+{
+  "balances": {
+    "PROCESSOR_RECEIVABLE": 0,
+    "MERCHANT_PAYABLE": -7700,
+    "PAYOUT_IN_TRANSIT": 100,
+    "BANK_CASH": 7600,
+    "UNAPPLIED_BANK_RECEIPT": 0
+  },
+  "journals": {
+    "capture:sim-payment:P-001:recognized": {"PROCESSOR_RECEIVABLE":10000,"MERCHANT_PAYABLE":-10000},
+    "refund:sim-payment:R-001:recognized": {"MERCHANT_PAYABLE":2000,"PROCESSOR_RECEIVABLE":-2000},
+    "fee:sim-processor:F-001:recognized": {"MERCHANT_PAYABLE":300,"PROCESSOR_RECEIVABLE":-300},
+    "payout:PO-001:transit": {"PAYOUT_IN_TRANSIT":7700,"PROCESSOR_RECEIVABLE":-7700},
+    "bank:sim-bank:B-1:recognized": {"BANK_CASH":5000,"UNAPPLIED_BANK_RECEIPT":-5000},
+    "bank:sim-bank:B-2:recognized": {"BANK_CASH":2600,"UNAPPLIED_BANK_RECEIPT":-2600},
+    "allocation:B-1:L-1": {"UNAPPLIED_BANK_RECEIPT":5000,"PAYOUT_IN_TRANSIT":-5000},
+    "allocation:B-2:L-2": {"UNAPPLIED_BANK_RECEIPT":2600,"PAYOUT_IN_TRANSIT":-2600}
+  },
+  "B-2": {
+    "expected_leg_cents": 2700,
+    "observed_cents": 2600,
+    "allocated_cents": 2600,
+    "unallocated_cents": 0,
+    "leg_variance_cents": -100,
+    "total_payout_expected_cents": 7700,
+    "total_payout_allocated_cents": 7600,
+    "reason":"SHORT_RECEIPT",
+    "state":"PARTIAL"
+  },
+  "leg_residual_cents":{"L-1":0,"L-2":100},
+  "review_reasons":["SHORT_RECEIPT"]
+}

@@ -1,0 +1,17 @@
+{
+  "verified": true,
+  "initial_shortfall_cents": 100,
+  "final_shortfall_cents": 0,
+  "original_receipt_cents": 2600,
+  "old_version": 1,
+  "new_version": 2,
+  "evidence_authorities": [
+    "BANK",
+    "PAYMENT",
+    "PROCESSOR"
+  ],
+  "bank_row_sha256": "f5c89de8e59d7c3ee02d9d38db7385c77c72f2c10062e046978e8270ca94c738",
+  "duplicate_deliveries": 1,
+  "cash_postings": 1,
+  "imbalanced_journals": 0
+}

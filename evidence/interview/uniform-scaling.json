@@ -1,0 +1,152 @@
+{
+  "scope": "Fixed-workload local batch makespan. Independent PostgreSQL instances share one host and one Kafka broker.",
+  "workload": "uniform",
+  "host": "Darwin arm64; 8 logical host CPUs",
+  "writer_limits": "64 MiB shared buffers per native writer, shared host CPU and disk",
+  "source_commit": "aecb36ad605e27ab711e3f4d1ce374ea9b01309d",
+  "postgres_engine": "native",
+  "postgres_build": "postgres (PostgreSQL) 18.6",
+  "oracle_sha256": "5dc7174d783def1b0992fe2cc4c7522cedd0af9bee0b7d8c5a1b30c2db4d5f01",
+  "runs": [
+    {
+      "writers": 1,
+      "repeat": 1,
+      "offered": 5020,
+      "unique": 4267,
+      "journals": 3010,
+      "ledger_seconds": 13.153267624999998,
+      "reporting_ready_seconds": 18.0302145,
+      "verified_rows_per_second": 236.65830486930702,
+      "posting_key_sha256": "eeaf12d79dd6f9f81fb8b1b566ff03ccdb77109526ef9b0c8e83185959b9f6d4",
+      "all_projections_current": true,
+      "kafka_events": 3937
+    },
+    {
+      "writers": 2,
+      "repeat": 1,
+      "offered": 5020,
+      "unique": 4267,
+      "journals": 3010,
+      "ledger_seconds": 9.069502291,
+      "reporting_ready_seconds": 13.980337374999998,
+      "verified_rows_per_second": 305.21437970662714,
+      "posting_key_sha256": "eeaf12d79dd6f9f81fb8b1b566ff03ccdb77109526ef9b0c8e83185959b9f6d4",
+      "all_projections_current": true,
+      "kafka_events": 3695
+    },
+    {
+      "writers": 4,
+      "repeat": 1,
+      "offered": 5020,
+      "unique": 4267,
+      "journals": 3010,
+      "ledger_seconds": 8.144083957999996,
+      "reporting_ready_seconds": 14.465389082999991,
+      "verified_rows_per_second": 294.97996739089876,
+      "posting_key_sha256": "eeaf12d79dd6f9f81fb8b1b566ff03ccdb77109526ef9b0c8e83185959b9f6d4",
+      "all_projections_current": true,
+      "kafka_events": 3584
+    },
+    {
+      "writers": 4,
+      "repeat": 2,
+      "offered": 5020,
+      "unique": 4267,
+      "journals": 3010,
+      "ledger_seconds": 7.501584915999999,
+      "reporting_ready_seconds": 13.868426874999997,
+      "verified_rows_per_second": 307.6772901829214,
+      "posting_key_sha256": "eeaf12d79dd6f9f81fb8b1b566ff03ccdb77109526ef9b0c8e83185959b9f6d4",
+      "all_projections_current": true,
+      "kafka_events": 3584
+    },
+    {
+      "writers": 2,
+      "repeat": 2,
+      "offered": 5020,
+      "unique": 4267,
+      "journals": 3010,
+      "ledger_seconds": 6.362641582999984,
+      "reporting_ready_seconds": 10.324975207999998,
+      "verified_rows_per_second": 413.2697574609034,
+      "posting_key_sha256": "eeaf12d79dd6f9f81fb8b1b566ff03ccdb77109526ef9b0c8e83185959b9f6d4",
+      "all_projections_current": true,
+      "kafka_events": 3695
+    },
+    {
+      "writers": 1,
+      "repeat": 2,
+      "offered": 5020,
+      "unique": 4267,
+      "journals": 3010,
+      "ledger_seconds": 9.398981833000022,
+      "reporting_ready_seconds": 12.215068917000025,
+      "verified_rows_per_second": 349.3226300231108,
+      "posting_key_sha256": "eeaf12d79dd6f9f81fb8b1b566ff03ccdb77109526ef9b0c8e83185959b9f6d4",
+      "all_projections_current": true,
+      "kafka_events": 3937
+    },
+    {
+      "writers": 1,
+      "repeat": 3,
+      "offered": 5020,
+      "unique": 4267,
+      "journals": 3010,
+      "ledger_seconds": 7.69583154099999,
+      "reporting_ready_seconds": 12.240405874999993,
+      "verified_rows_per_second": 348.5995516468119,
+      "posting_key_sha256": "eeaf12d79dd6f9f81fb8b1b566ff03ccdb77109526ef9b0c8e83185959b9f6d4",
+      "all_projections_current": true,
+      "kafka_events": 3937
+    },
+    {
+      "writers": 2,
+      "repeat": 3,
+      "offered": 5020,
+      "unique": 4267,
+      "journals": 3010,
+      "ledger_seconds": 7.138149416999994,
+      "reporting_ready_seconds": 11.179490208000004,
+      "verified_rows_per_second": 381.6810892634934,
+      "posting_key_sha256": "eeaf12d79dd6f9f81fb8b1b566ff03ccdb77109526ef9b0c8e83185959b9f6d4",
+      "all_projections_current": true,
+      "kafka_events": 3695
+    },
+    {
+      "writers": 4,
+      "repeat": 3,
+      "offered": 5020,
+      "unique": 4267,
+      "journals": 3010,
+      "ledger_seconds": 7.209464791000016,
+      "reporting_ready_seconds": 12.894218291000016,
+      "verified_rows_per_second": 330.9235118951186,
+      "posting_key_sha256": "eeaf12d79dd6f9f81fb8b1b566ff03ccdb77109526ef9b0c8e83185959b9f6d4",
+      "all_projections_current": true,
+      "kafka_events": 3584
+    }
+  ],
+  "summary": [
+    {
+      "writers": 1,
+      "median_ledger_seconds": 9.398981833000022,
+      "median_reporting_ready_seconds": 12.240405874999993,
+      "median_verified_rows_per_second": 348.5995516468119,
+      "speedup": 1.0
+    },
+    {
+      "writers": 2,
+      "median_ledger_seconds": 7.138149416999994,
+      "median_reporting_ready_seconds": 11.179490208000004,
+      "median_verified_rows_per_second": 381.6810892634934,
+      "speedup": 1.0948983940466983
+    },
+    {
+      "writers": 4,
+      "median_ledger_seconds": 7.501584915999999,
+      "median_reporting_ready_seconds": 13.868426874999997,
+      "median_verified_rows_per_second": 307.6772901829214,
+      "speedup": 0.8826095407450455
+    }
+  ]
+}

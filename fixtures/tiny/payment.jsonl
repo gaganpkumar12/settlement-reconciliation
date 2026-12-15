@@ -1,0 +1,2 @@
+{"kind":"CAPTURE","source_id":"P-001","payment_id":"P-001","payout_id":"PO-001","amount_cents":10000,"currency":"USD","merchant":"merchant-A","occurred_at":"2026-01-02T10:00:00Z"}
+{"kind":"REFUND","source_id":"R-001","payment_id":"P-001","amount_cents":2000,"currency":"USD","merchant":"merchant-A","occurred_at":"2026-01-02T11:00:00Z"}

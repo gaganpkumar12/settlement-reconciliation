@@ -1,0 +1,25 @@
+name: Settlement verification
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - run: ./mvnw -B -ntp -Dtest=TinyTest,OpenApiTest,SettlementIT,KafkaIT,RoutingIT,PermutationIT package
+      - run: java -jar target/settlement-reconciliation-1.0.0-SNAPSHOT.jar tiny
+      - run: python3 bench/generate.py /tmp/settlement-corpus --lanes 4
+      - run: python3 -m py_compile bench/*.py
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform -chdir=infra fmt -check
+      - run: terraform -chdir=infra init -backend=false -input=false
+      - run: terraform -chdir=infra validate

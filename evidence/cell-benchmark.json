@@ -1,0 +1,189 @@
+{
+  "runs": [
+    {
+      "verified": true,
+      "mode": "local_database_ingest",
+      "profile": "uniform",
+      "cells": [
+        "demo"
+      ],
+      "chunk": 100,
+      "samples": 3,
+      "chunk_transaction_p95_ms": 3425.657875,
+      "elapsed_seconds": 15.549954375,
+      "offered": 260,
+      "unique": 221,
+      "verified_unique_rows_per_second": 14.212260349477713,
+      "wal_bytes_per_unique": 5003.5475113122175,
+      "database_bytes": 10458815,
+      "repetition": 0
+    },
+    {
+      "verified": true,
+      "mode": "local_database_ingest",
+      "profile": "uniform",
+      "cells": [
+        "demo"
+      ],
+      "chunk": 100,
+      "samples": 3,
+      "chunk_transaction_p95_ms": 2374.170583,
+      "elapsed_seconds": 10.373704333,
+      "offered": 260,
+      "unique": 221,
+      "verified_unique_rows_per_second": 21.303865321953747,
+      "wal_bytes_per_unique": 5003.330316742082,
+      "database_bytes": 10458815,
+      "repetition": 1
+    },
+    {
+      "verified": true,
+      "mode": "local_database_ingest",
+      "profile": "uniform",
+      "cells": [
+        "demo"
+      ],
+      "chunk": 100,
+      "samples": 3,
+      "chunk_transaction_p95_ms": 921.040792,
+      "elapsed_seconds": 8.261502375000006,
+      "offered": 260,
+      "unique": 221,
+      "verified_unique_rows_per_second": 26.75058239634045,
+      "wal_bytes_per_unique": 5003.330316742082,
+      "database_bytes": 10458815,
+      "repetition": 2
+    },
+    {
+      "verified": true,
+      "mode": "local_database_ingest",
+      "profile": "uniform",
+      "cells": [
+        "demo"
+      ],
+      "chunk": 500,
+      "samples": 1,
+      "chunk_transaction_p95_ms": 3559.227417,
+      "elapsed_seconds": 9.931153791,
+      "offered": 260,
+      "unique": 221,
+      "verified_unique_rows_per_second": 22.25320487940473,
+      "wal_bytes_per_unique": 6128.977375565611,
+      "database_bytes": 10434239,
+      "repetition": 0
+    },
+    {
+      "verified": true,
+      "mode": "local_database_ingest",
+      "profile": "uniform",
+      "cells": [
+        "demo"
+      ],
+      "chunk": 500,
+      "samples": 1,
+      "chunk_transaction_p95_ms": 3029.395791,
+      "elapsed_seconds": 9.609760542000004,
+      "offered": 260,
+      "unique": 221,
+      "verified_unique_rows_per_second": 22.997451292787886,
+      "wal_bytes_per_unique": 4881.737556561086,
+      "database_bytes": 10499775,
+      "repetition": 1
+    },
+    {
+      "verified": true,
+      "mode": "local_database_ingest",
+      "profile": "uniform",
+      "cells": [
+        "demo"
+      ],
+      "chunk": 500,
+      "samples": 1,
+      "chunk_transaction_p95_ms": 1200.82925,
+      "elapsed_seconds": 2.506661749999992,
+      "offered": 260,
+      "unique": 221,
+      "verified_unique_rows_per_second": 88.16506654717203,
+      "wal_bytes_per_unique": 4881.411764705882,
+      "database_bytes": 10499775,
+      "repetition": 2
+    },
+    {
+      "verified": true,
+      "mode": "local_database_ingest",
+      "profile": "uniform",
+      "cells": [
+        "demo"
+      ],
+      "chunk": 1000,
+      "samples": 1,
+      "chunk_transaction_p95_ms": 1753.483584,
+      "elapsed_seconds": 3.1880840000000035,
+      "offered": 260,
+      "unique": 221,
+      "verified_unique_rows_per_second": 69.32063270603904,
+      "wal_bytes_per_unique": 5266.823529411765,
+      "database_bytes": 10548927,
+      "repetition": 0
+    },
+    {
+      "verified": true,
+      "mode": "local_database_ingest",
+      "profile": "uniform",
+      "cells": [
+        "demo"
+      ],
+      "chunk": 1000,
+      "samples": 1,
+      "chunk_transaction_p95_ms": 756.348209,
+      "elapsed_seconds": 2.2168495829999983,
+      "offered": 260,
+      "unique": 221,
+      "verified_unique_rows_per_second": 99.69102175210602,
+      "wal_bytes_per_unique": 4881.52036199095,
+      "database_bytes": 10499775,
+      "repetition": 1
+    },
+    {
+      "verified": true,
+      "mode": "local_database_ingest",
+      "profile": "uniform",
+      "cells": [
+        "demo"
+      ],
+      "chunk": 1000,
+      "samples": 1,
+      "chunk_transaction_p95_ms": 5514.993292,
+      "elapsed_seconds": 9.968459583000012,
+      "offered": 260,
+      "unique": 221,
+      "verified_unique_rows_per_second": 22.16992486751799,
+      "wal_bytes_per_unique": 4882.099547511312,
+      "database_bytes": 10499775,
+      "repetition": 2
+    }
+  ],
+  "summary": [
+    {
+      "profile": "uniform",
+      "chunk": 100,
+      "median_unique_rows_per_second": 21.303865321953747,
+      "runs": 3
+    },
+    {
+      "profile": "uniform",
+      "chunk": 500,
+      "median_unique_rows_per_second": 22.997451292787886,
+      "runs": 3
+    },
+    {
+      "profile": "uniform",
+      "chunk": 1000,
+      "median_unique_rows_per_second": 69.32063270603904,
+      "runs": 3
+    }
+  ],
+  "scope": "local ingest and PostgreSQL with independent oracle",
+  "qualification_status": "unqualified",
+  "baseline_wal_is_cluster_wide": true
+}

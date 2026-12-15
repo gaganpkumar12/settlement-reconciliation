@@ -1,0 +1,7 @@
+1  B-2 starts $1.00 short.   Expected $27.00 | Bank recorded $26.00 | Version 1
+   Evidence hashes verified for BANK, PAYMENT, PROCESSOR. Bank record B-2: 2600 cents.
+   Press Enter to submit the late receipt. 
+2  B-3 brings in $1.00.    Residual $0.00 | B-2 still $26.00 | Version 2
+   Historical version 1 still shows the original $1.00 shortfall.
+   Press Enter to deliver B-3 again under a different import key. 
+3  B-3 arrives again.      1 duplicate delivery | 1 B-3 cash posting | 0 imbalanced journals
