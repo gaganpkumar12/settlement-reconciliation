@@ -79,3 +79,8 @@ smoke-aws:
 	bash infra/smoke.sh
 verify-bundle:
 	python3 bench/bundle.py "$(RESULTS)"
+
+.PHONY: explain-settlement
+explain-settlement:
+	python3 -m unittest discover -s runbooks -p 'test_explain.py'
+	python3 runbooks/explain.py

@@ -75,24 +75,30 @@ final class ReviewStore {
             """, db.cell, id.toString(), version, get(id).toString());
     }
 
-    JsonNode get(UUID id) {
-        String result = db.sql.query("""
+    private static final String DETAIL = """
             SELECT jsonb_build_object('case_id',c.id,'state',c.state,'reason',c.reason,'version',c.version,
                 'candidate_legs',c.candidate_legs,'created_at',c.created_at,'updated_at',c.updated_at,'evidence',
                 (SELECT coalesce(jsonb_agg(to_jsonb(l) ORDER BY l.evidence_id),'[]'::jsonb) FROM (
             """ + EVIDENCE_JOIN + """
                 WHERE e.id=ANY(c.evidence_ids)) l))::text
-            FROM review_case c WHERE c.cell_id=? AND c.id=?
-            """, rs -> rs.next() ? rs.getString(1) : null, db.cell, id);
+            """;
+
+    static final String PAGE = """
+        WITH page AS MATERIALIZED (
+            SELECT * FROM review_case WHERE cell_id=? AND state='OPEN'
+            AND id>coalesce(?::uuid,'00000000-0000-0000-0000-000000000000'::uuid)
+            ORDER BY id LIMIT ?
+        )
+        """ + DETAIL + " FROM page c ORDER BY c.id";
+
+    JsonNode get(UUID id) {
+        String result = db.sql.query(DETAIL + " FROM review_case c WHERE c.cell_id=? AND c.id=?",
+            rs -> rs.next() ? rs.getString(1) : null, db.cell, id);
         if (result == null) throw new DomainError(404,"UNKNOWN_CASE","Review case does not exist");
         return Json.read(result);
     }
 
     List<JsonNode> list(UUID after, int pageSize) {
-        List<UUID> ids = db.sql.query("""
-            SELECT id FROM review_case WHERE cell_id=? AND state='OPEN'
-                AND id>coalesce(?::uuid,'00000000-0000-0000-0000-000000000000'::uuid) ORDER BY id LIMIT ?
-            """, (rs, row) -> rs.getObject(1, UUID.class), db.cell, after, pageSize);
-        return ids.stream().map(this::get).toList();
+        return db.sql.query(PAGE, (rs, row) -> Json.read(rs.getString(1)), db.cell, after, pageSize);
     }
 }
