@@ -1,0 +1,44 @@
+Limit  (cost=0.14..8.16 rows=1 width=16) (actual time=0.025..0.050 rows=100.00 loops=1)
+  Buffers: shared hit=4
+  ->  Index Only Scan using review_open on review_case  (cost=0.14..8.16 rows=1 width=16) (actual time=0.025..0.038 rows=100.00 loops=1)
+        Index Cond: ((cell_id = 'demo'::text) AND (id > '00000000-0000-0000-0000-000000000000'::uuid))
+        Heap Fetches: 100
+        Index Searches: 1
+        Buffers: shared hit=4
+Planning Time: 0.256 ms
+Execution Time: 0.076 ms
+CTE Scan on page c  (cost=8.16..35.16 rows=1 width=48) (actual time=0.115..4.814 rows=100.00 loops=1)
+  Storage: Memory  Maximum Storage: 34kB
+  Buffers: shared hit=302
+  CTE page
+    ->  Limit  (cost=0.14..8.16 rows=1 width=240) (actual time=0.023..0.056 rows=100.00 loops=1)
+          Buffers: shared hit=4
+          ->  Index Scan using review_open on review_case  (cost=0.14..8.16 rows=1 width=240) (actual time=0.023..0.047 rows=100.00 loops=1)
+                Index Cond: ((cell_id = 'demo'::text) AND (id > '00000000-0000-0000-0000-000000000000'::uuid))
+                Index Searches: 1
+                Buffers: shared hit=4
+  SubPlan 2
+    ->  Aggregate  (cost=26.96..26.97 rows=1 width=32) (actual time=0.037..0.037 rows=1.00 loops=100)
+          Buffers: shared hit=298
+          ->  Sort  (cost=26.88..26.90 rows=10 width=672) (actual time=0.021..0.021 rows=2.97 loops=100)
+                Sort Key: e.id
+                Sort Method: quicksort  Memory: 25kB
+                Buffers: shared hit=298
+                ->  Hash Join  (cost=15.00..26.71 rows=10 width=672) (actual time=0.013..0.013 rows=2.97 loops=100)
+                      Hash Cond: (m.id = e.manifest_id)
+                      Buffers: shared hit=298
+                      ->  Seq Scan on import_manifest m  (cost=0.00..11.20 rows=120 width=412) (actual time=0.001..0.001 rows=2.98 loops=100)
+                            Buffers: shared hit=100
+                      ->  Hash  (cost=14.88..14.88 rows=10 width=292) (actual time=0.006..0.006 rows=2.97 loops=100)
+                            Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                            Buffers: shared hit=198
+                            ->  Bitmap Heap Scan on evidence e  (cost=4.22..14.88 rows=10 width=292) (actual time=0.002..0.002 rows=2.97 loops=100)
+                                  Recheck Cond: (id = ANY (c.evidence_ids))
+                                  Heap Blocks: exact=99
+                                  Buffers: shared hit=198
+                                  ->  Bitmap Index Scan on evidence_pkey  (cost=0.00..4.22 rows=10 width=0) (actual time=0.001..0.001 rows=2.97 loops=100)
+                                        Index Cond: (id = ANY (c.evidence_ids))
+                                        Index Searches: 99
+                                        Buffers: shared hit=99
+Planning Time: 0.387 ms
+Execution Time: 5.023 ms

@@ -71,3 +71,21 @@ The seed-4217 corpus includes 100,000 deliveries, 85,000 unique records and 15,0
 - [AWS deployment and smoke test](infra/README.md)
 - [Portfolio walkthrough](runbooks/demo.md)
 - [Live interview demo and measured scaling run](runbooks/interview.md)
+
+## Explain a payout and measure review latency
+
+Open [the saved B-2 comparison](evidence/interview/comparison.html) in a browser. It separates the original $26 deposit, the $27 leg and the $77 payout. The later $1 receipt closes the gap. Run `make explain-settlement` to check the saved explanation versions, history, file and row hashes, and duplicate posting count before rebuilding the offline report. It uses the synthetic interview fixture only.
+
+### Review page experiment
+
+The old read selected a page of case IDs and fetched each detail separately. The new PostgreSQL statement selects a bounded, ordered page for one cell and expands its evidence in the same snapshot. Both endpoints share the JSON projection. No new index was required.
+
+| Cases | Database reads before → after | p50 ms before → after | p95 ms before → after | JSON bytes |
+|---|---|---|---|---|
+| 10 | 11 → 1 | 8.73 → 2.79 | 35.69 → 15.24 | 13,806 |
+| 50 | 51 → 1 | 29.26 → 4.18 | 237.86 → 10.15 | 74,158 |
+| 100 | 101 → 1 | 55.39 → 8.80 | 164.20 → 23.98 | 149,602 |
+
+Run `mvn -Dtest=ReviewPageIT -Dpage.trials=30 test` with Docker available and the TEST_DATABASE variables unset for a fresh Testcontainers database. The integration harness recreates the dedicated test schema. See [samples](evidence/review-page/results.json) and [plans](evidence/review-page/plan.txt). The first plan covers the initial ID read only. The original path then makes one additional detail query per ID.
+
+This local PostgreSQL 18.6 run used a single reused JDBC connection. After four warm-up pairs per size, 30 pairs alternated which implementation ran first. Durations include SQL and JSON parsing through the store, excluding HTTP and response serialization. The test checks identical serialized responses, versions, ordered evidence, an empty evidence array, a second cell, resolved cases, a two-row tail and an empty final page. The 50-case tail was slower than the 100-case tail in the original path. Treat latency as a noisy local sample. The one-read bound is asserted on every run.
